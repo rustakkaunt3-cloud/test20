@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивний 3D Дім з Цифр (оновлено)</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', Courier, monospace;
+            
+            background: linear-gradient(#1a0a3a, #5c3b8b, #b589d3);
+            overflow: hidden;
+            
+            perspective: 150vmin;
+        }
+
+        .world {
+            width: 30vmin;
+            height: 30vmin;
+            position: relative;
+            transform-style: preserve-3d;
+            
+            animation: rotateWorld 30s linear infinite;
+        }
+
+        @keyframes rotateWorld {
+            from {
+                transform: rotateX(-15deg) rotateY(0deg);
+            }
+            to {
+                transform: rotateX(-15deg) rotateY(360deg);
+            }
+        }
+
+        .house-cube {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+        }
+
+        .face {
+            position: absolute;
+            width: 30vmin;
+            height: 30vmin;
+            border: 2px solid #000;
+            box-sizing: border-box;
+            opacity: 1; /* Змінено на 1 для непрозорих стін */
+            
+            padding: 1vmin;
+            overflow: hidden;
+            word-break: break-all;
+            font-size: 1.2vmin;
+            line-height: 1.2;
+        }
+        
+        .face-text {
+            display: block;
+            width: 100%;
+            height: 100%;
+            opacity: 1; /* Змінено на 1 для непрозорих стін */
+        }
+
+        .front {
+            transform: translateZ(15vmin);
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .back {
+            transform: rotateY(180deg) translateZ(15vmin);
+            background: #d4edda;
+            color: #155724;
+        }
+        .right {
+            transform: rotateY(90deg) translateZ(15vmin);
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .left {
+            transform: rotateY(-90deg) translateZ(15vmin);
+            background: #fff3cd;
+            color: #856404;
+        }
+        .top {
+            transform: rotateX(90deg) translateZ(15vmin);
+            background: #6c230a;
+            color: #ffc8b8;
+        }
+        .bottom {
+            transform: rotateX(-90deg) translateZ(15vmin);
+            background: #cceeff;
+            color: #0aa;
+        }
+
+        .ground {
+            width: 200vmin;
+            height: 200vmin;
+            background: #228B22;
+            position: absolute;
+            
+            transform: translateY(15.2vmin) rotateX(90deg);
+            
+            left: -85vmin;
+            top: -85vmin;
+        }
+        
+        .door {
+            position: absolute;
+            width: 6vmin;
+            height: 11vmin;
+            background: #8B4513;
+            border: 2px solid #000;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .doorknob {
+            position: absolute;
+            width: 0.8vmin;
+            height: 0.8vmin;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 5.5vmin;
+            right: 0.6vmin;
+        }
+        
+        .window {
+            position: absolute;
+            width: 5.5vmin;
+            height: 5.5vmin;
+            background: #add8e6;
+            border: 3px solid #fff;
+            box-sizing: border-box;
+        }
+        
+        .front .window-1 {
+            top: 7vmin;
+            left: 3.5vmin;
+        }
+        
+        .front .window-2 {
+            top: 7vmin;
+            right: 3.5vmin;
+        }
+        
+        .right .window-1 {
+            top: 4vmin;
+            left: 3vmin;
+        }
+        .right .window-2 {
+            top: 4vmin;
+            right: 3vmin;
+        }
+        .right .window-3 {
+            top: 13vmin;
+            left: 3vmin;
+        }
+        .right .window-4 {
+            top: 13vmin;
+            right: 3vmin;
+        }
+
+        .left .window-1 {
+            top: 4vmin;
+            left: 3vmin;
+        }
+        .left .window-2 {
+            top: 4vmin;
+            right: 3vmin;
+        }
+        .left .window-3 {
+            top: 13vmin;
+            left: 3vmin;
+        }
+        .left .window-4 {
+            top: 13vmin;
+            right: 3vmin;
+        }
+
+        .back .window-1 {
+            top: 7vmin;
+            left: 3.5vmin;
+        }
+        
+        .back .window-2 {
+            top: 7vmin;
+            right: 3.5vmin;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="world">
+    
+        <div class="ground"></div>
+        
+        <div class="house-cube">
+            <div class="face front">
+                <span class="face-text"></span>
+                <div class="door">
+                    <div class="doorknob"></div>
+                </div>
+                <div class="window window-1"></div>
+                <div class="window window-2"></div>
+            </div>
+            <div class="face back">
+                <span class="face-text"></span>
+                <div class="window window-1"></div>
+                <div class="window window-2"></div>
+            </div>
+            <div class="face right">
+                <span class="face-text"></span>
+                <div class="window window-1"></div>
+                <div class="window window-2"></div>
+                <div class="window window-3"></div>
+                <div class="window window-4"></div>
+            </div>
+            <div class="face left">
+                <span class="face-text"></span>
+                <div class="window window-1"></div>
+                <div class="window window-2"></div>
+                <div class="window window-3"></div>
+                <div class="window window-4"></div>
+            </div>
+            <div class="face top">
+                <span class="face-text"></span>
+            </div>
+            <div class="face bottom">
+                <span class="face-text"></span>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            function fillWithNumbers(element) {
+                let digitalText = '';
+                for (let i = 0; i < 2000; i++) {
+                    digitalText += Math.round(Math.random());
+                    if (i % 20 === 0) digitalText += ' ';
+                }
+                element.innerText = digitalText;
+            }
+
+            document.querySelectorAll('.face-text').forEach(fillWithNumbers);
+        });
+    </script>
+
+</body>
+</html>
